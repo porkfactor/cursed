@@ -1,9 +1,7 @@
 cmake_minimum_required(VERSION 3.20.0)
 
 list(APPEND SOURCES
-    ${CMAKE_CURRENT_SOURCE_DIR}/button.hpp
     ${CMAKE_CURRENT_SOURCE_DIR}/color.hpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/composite.hpp
     ${CMAKE_CURRENT_SOURCE_DIR}/control.hpp
     ${CMAKE_CURRENT_SOURCE_DIR}/cursed.hpp
     ${CMAKE_CURRENT_SOURCE_DIR}/device.hpp
