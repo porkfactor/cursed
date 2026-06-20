@@ -5,7 +5,7 @@ find_package(Curses REQUIRED)
 message("butts ${Curses_FOUND}")
 
 if(Curses_FOUND AND NOT TARGET Curses::Curses)
-    add_library(ccurses INTERFACE IMPORTED)
+    add_library(ccurses INTERFACE)
     set_target_properties(ccurses PROPERTIES
         INTERFACE_LINK_LIBRARIES "${CURSES_LIBRARIES}"
         INTERFACE_INCLUDE_DIRECTORIES "${CURSES_INCLUDE_DIRS}"

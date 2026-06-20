@@ -1,6 +1,7 @@
 #ifndef CURSED_TEXT_HPP_
 #define CURSED_TEXT_HPP_
 
+#include <cursed/common.hpp>
 #include <cursed/scrollable.hpp>
 
 namespace cursed

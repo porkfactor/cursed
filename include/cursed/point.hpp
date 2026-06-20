@@ -1,6 +1,8 @@
 #ifndef CURSED_POINT_HPP_
 #define CURSED_POINT_HPP_
 
+#include <cursed/common.hpp>
+
 namespace cursed
 {
     class Point

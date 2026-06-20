@@ -3,35 +3,38 @@
 
 #include <memory>
 
-#include <cursed/basic_display.hpp>
+#include <cursed/common.hpp>
+#include <cursed/cursed.hpp>
 
 namespace cursed
-{	class Listener;
-	class Event;
+{
+    class Listener;
+    class Event;
 
-	template<typename _Impl>
-	class basic_widget
-	{
-	public:
-		basic_widget();
-		basic_widget(std::shared_ptr<basic_widget> parent);
-		basic_widget(basic_widget const &) = delete;
-		basic_widget(basic_widget &&);
+    class Widget
+    {
+    public:
+        Widget(std::shared_ptr<Widget> parent);
+        Widget(Widget const &) = delete;
+        Widget(Widget &&);
 
-		std::shared_ptr<basic_display<_Impl>> getDisplay() const { return parent_->getDisplay(); }
+        void notify(Event const &e);
+        void addListener(std::shared_ptr<Listener>);
 
-		void notify(Event const &e);
-		void addListener(std::shared_ptr<Listener>);
+        void setUserData(void *p)
+        {
+            data_ = p;
+        }
 
-		void setData(void *p) { data_ = p; };
-		void *getData() const noexcept { return data_; };
+        void *getUserData() const noexcept
+        {
+            return data_;
+        }
 
-	private:
-		std::shared_ptr<basic_widget> parent_;
-		void *data_;
-	};
+    private:
+        std::shared_ptr<Widget> parent_;
+        void *data_;
+    };
 }
-
-#include <cursed/impl/basic_widget.cpp>
 
 #endif

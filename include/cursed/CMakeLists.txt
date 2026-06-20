@@ -2,10 +2,9 @@ cmake_minimum_required(VERSION 3.20.0)
 
 list(APPEND SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/color.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/common.hpp
     ${CMAKE_CURRENT_SOURCE_DIR}/control.hpp
     ${CMAKE_CURRENT_SOURCE_DIR}/cursed.hpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/device.hpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/display.hpp
     ${CMAKE_CURRENT_SOURCE_DIR}/label.hpp
     ${CMAKE_CURRENT_SOURCE_DIR}/point.hpp
     ${CMAKE_CURRENT_SOURCE_DIR}/rectangle.hpp
@@ -16,7 +15,5 @@ list(APPEND SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/window.hpp
 
 )
-
-add_subdirectory("detail")
 
 set(SOURCES "${SOURCES}" PARENT_SCOPE)

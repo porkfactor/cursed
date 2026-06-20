@@ -1,18 +1,14 @@
 #ifndef CURSED_BUTTON_HPP_
 #define CURSED_BUTTON_HPP_
 
-#include <cursed/composite.hpp>
+#include <cursed/widget.hpp>
 
 namespace cursed
 {
-    class Button : public Control
+    class Button : public Widget
     {
     public:
-        Button(Composite parent);
-
-        void setAlignment(alignment a);
-        void setText(std::string &&);
-        std::string_view getText() const;
+        Button(std::shared_ptr<Widget> parent);
 
     private:
     };

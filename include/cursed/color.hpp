@@ -2,6 +2,7 @@
 #define CURSED_COLOR_HPP_
 
 #include <cstdint>
+#include <cursed/common.hpp>
 
 namespace cursed
 {

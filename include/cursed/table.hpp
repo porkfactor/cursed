@@ -1,24 +1,23 @@
 #ifndef CURSED_TABLE_HPP_
 #define CURSED_TABLE_HPP_
 
-#include <cursed/composite.hpp>
+#include <cursed/common.hpp>
+#include <cursed/scrollview.hpp>
 
 namespace cursed
 {
-    class Table : public Composite
+    class Table : public ScrollView
     {
     public:
-        using index_type = unsigned int;
+        Table(std::shared_ptr<Widget> parent) :
+            ScrollView(parent)
+        {}
 
-        Table(std::shared_ptr<Composite> parent) :
-            Composite(parent)
-        {
+        std::size_t getColumnCount(void) const noexcept;
+        std::size_t getRowCount(void) const noexcept;
 
-        }
-
-        void clear();
-        void setSelection(cursed::span<index_type> indices);
-        void setSelection(index_type start, index_type end);
+        void setColumnCount(std::size_t);
+        void setRowCount(std::size_t);
 
     private:
     };
