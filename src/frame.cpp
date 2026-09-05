@@ -1,12 +1,23 @@
 #include <cursed/frame.hpp>
+#include <cursed/rectangle.hpp>
 
 namespace cursed
 {
-    Frame::Frame(std::shared_ptr<Widget> parent) :
+    Frame::Frame() :
+        super(nullptr),
+        window_()
+    {}
+
+    Frame::Frame(Rectangle const &r) :
+        super(nullptr),
+        window_(r)
+    {}
+
+    Frame::Frame(Widget *parent) :
         super(parent)
     {}
 
-    Frame::Frame(std::shared_ptr<Widget> parent, Rectangle const &) :
-        super(parent)
+    Frame::Frame(Widget *parent, Rectangle const &r) :
+        super(parent, r)
     {}
 }

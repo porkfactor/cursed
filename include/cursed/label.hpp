@@ -3,13 +3,14 @@
 
 #include <cursed/common.hpp>
 #include <cursed/widget.hpp>
+#include <cursed/types/alignment.hpp>
 
 namespace cursed
 {
     class Label : public Widget
     {
     public:
-        Label(std::shared_ptr<Widget>);
+        Label(Widget *);
 
     private:
     };

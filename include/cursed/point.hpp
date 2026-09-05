@@ -10,7 +10,9 @@ namespace cursed
     public:
         using value_type = unsigned int;
 
-        Point() : Point(0, 0) {}
+        Point() = default;
+        Point(Point const &) = default;
+        Point &operator=(Point const &) = default;
         Point(value_type lx, value_type ly) : x_(lx), y_(ly) {}
 
         inline value_type x() const noexcept { return x_; }

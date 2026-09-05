@@ -9,6 +9,11 @@ namespace cursed
     class Window : public Frame
     {
     public:
+        Window();
+        Window(Rectangle const &);
+
+        Window(Widget *parent);
+        Window(Widget *parent, Point const & loc);
 
     private:
     };

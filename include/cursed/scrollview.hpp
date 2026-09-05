@@ -8,21 +8,25 @@ namespace cursed
 {
     class Scrollbar;
 
+    enum class ScrollBarPolicy
+    {
+        hidden,
+        visible,
+        automatic,
+    };
+
     class ScrollView : public Frame
     {
     public:
-        ScrollView()
-        {}
-        
-        ScrollView(std::shared_ptr<Widget> parent) :
-            Frame(parent)
-        {}
+        using super = Frame;
 
-        Rectangle computeTrim() const noexcept;
-        Rectangle getClientArea() const noexcept;
+        ScrollView(Widget *parent);
+        ScrollView(Widget *parent, Rectangle const &r);
 
-        std::shared_ptr<scrollbar_type> getHorizontalScrollBar() const noexcept;
-        std::shared_ptr<scrollbar_type> getVerticalScrollBar() const noexcept;
+        void setHorizontalScrollBarPolicy(ScrollBarPolicy);
+        ScrollBarPolicy getHorizontalScrollBarPolicy(void) const;
+        void setVerticalScrollBarPolicy(ScrollBarPolicy);
+        ScrollBarPolicy getVerticalScrollBarPolicy(void) const;
 
     private:
     };

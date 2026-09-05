@@ -18,6 +18,7 @@ target_include_directories(cursed PUBLIC
 )
 
 target_link_libraries(cursed PUBLIC
+    blessed
     Curses::Curses
 )
 

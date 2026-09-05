@@ -8,7 +8,7 @@ namespace cursed
 {
     class Text : public Scrollable
     {
-        Text(std::shared_ptr<Composite> parent) :
+        Text(Widget *parent) :
             Scrollable(parent)
         {
             void setText(std::string_view);

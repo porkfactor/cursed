@@ -4,22 +4,17 @@
 #include <memory>
 
 #include <cursed/common.hpp>
-#include <cursed/cursed.hpp>
+#include <blessed/intrusive_ptr.hpp>
 
 namespace cursed
 {
-    class Listener;
-    class Event;
+    class Rectangle;
 
-    class Widget
+    class Widget : public blessed::reference_count<Widget>
     {
     public:
-        Widget(std::shared_ptr<Widget> parent);
         Widget(Widget const &) = delete;
-        Widget(Widget &&);
-
-        void notify(Event const &e);
-        void addListener(std::shared_ptr<Listener>);
+        Widget &operator=(Widget const &) = delete;
 
         void setUserData(void *p)
         {
@@ -31,8 +26,14 @@ namespace cursed
             return data_;
         }
 
+    protected:
+        Widget(Widget &&);
+        Widget(Widget *parent);
+        Widget(Widget *parent, Rectangle const &r);
+        Widget &operator=(Widget &&);
+
     private:
-        std::shared_ptr<Widget> parent_;
+        Widget *parent_;
         void *data_;
     };
 }

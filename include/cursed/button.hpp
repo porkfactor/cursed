@@ -8,7 +8,7 @@ namespace cursed
     class Button : public Widget
     {
     public:
-        Button(std::shared_ptr<Widget> parent);
+        Button(Widget *parent);
 
     private:
     };

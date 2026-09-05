@@ -4,6 +4,8 @@
 #include <cstddef>
 
 #include <cursed/common.hpp>
+#include <cursed/point.hpp>
+#include <cursed/size.hpp>
 
 namespace cursed
 {
@@ -11,6 +13,24 @@ namespace cursed
     {
     public:
         using value_type = std::size_t;
+
+        Rectangle() = default;
+        Rectangle(Rectangle const &) = default;
+        Rectangle &operator=(Rectangle const &) = default;
+
+        Rectangle(value_type px, value_type py, value_type pw, value_type ph) :
+            x_(px),
+            y_(py),
+            width_(pw),
+            height_(ph)
+        {}
+
+        Rectangle(Point const &l, Size const &s) :
+            x_(l.x()),
+            y_(l.y()),
+            width_(s.width()),
+            height_(s.height())
+        {}
 
         inline value_type x() const noexcept
         {
@@ -22,7 +42,7 @@ namespace cursed
             return y_;
         }
 
-        inline value_type widget() const noexcept
+        inline value_type width() const noexcept
         {
             return width_;
         }
@@ -30,6 +50,16 @@ namespace cursed
         inline value_type height() const noexcept
         {
             return height_;
+        }
+
+        inline Point location() const noexcept
+        {
+            return Point(x_, y_);
+        }
+
+        inline Size size() const noexcept
+        {
+            return Size(width_, height_);
         }
 
     private:
